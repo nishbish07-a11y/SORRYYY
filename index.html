@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 💖</title>
+    <style>
+        :root {
+            --primary-pink: #ff6b8b;
+            --light-pink: #ffe6ea;
+            --dark-pink: #d81b60;
+            --bg-card: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-pink);
+            background-image: radial-gradient(#ffb6c1 1.5px, transparent 1.5px);
+            background-size: 20px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 15px;
+        }
+
+        .card-container {
+            background: var(--bg-card);
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(255, 107, 139, 0.2);
+            width: 100%;
+            max-width: 380px;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border: 2px solid #ffccd5;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.4s ease-in-out;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sticker {
+            font-size: 70px;
+            margin-bottom: 15px;
+            user-select: none;
+        }
+
+        h2 {
+            color: #333;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+            line-height: 1.4;
+        }
+
+        p {
+            color: #666;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 10px;
+            width: 100%;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        button {
+            background-color: var(--primary-pink);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 25px;
+            font-size: 0.95rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: 0 4px 10px rgba(255, 107, 139, 0.3);
+            width: 100%;
+            max-width: 220px;
+        }
+
+        button:hover {
+            background-color: var(--dark-pink);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: #f0f0f0;
+            color: #555;
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: #e0e0e0;
+        }
+
+        /* List Items Screen 3 */
+        .promise-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .promise-item {
+            background: #fff0f3;
+            border: 1px dashed var(--primary-pink);
+            padding: 12px;
+            border-radius: 12px;
+            color: var(--dark-pink);
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        /* Gift Screen 4 */
+        .gift-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .gift-box {
+            background: #fff0f3;
+            border: 2px solid var(--primary-pink);
+            border-radius: 12px;
+            padding: 15px 5px;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .gift-box.opened {
+            background: #e8f5e9;
+            border-color: #4caf50;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        /* Treat Grid Screen 5 */
+        .treat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            width: 100%;
+            margin-bottom: 15px;
+        }
+
+        .treat-card {
+            background: #fdf0f4;
+            border: 2px solid #ffccd5;
+            border-radius: 12px;
+            padding: 12px;
+            cursor: pointer;
+            font-size: 2.5rem;
+            transition: all 0.2s;
+        }
+
+        .treat-card:hover {
+            border-color: var(--primary-pink);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+<div class="card-container">
+    <!-- Screen 1: Intro -->
+    <div class="screen active" id="screen1">
+        <div class="sticker">🐱</div>
+        <h2>There's something for you,<br><span style="color: var(--primary-pink);">[SOMIYA] ❤️</span></h2>
+        <p>Will you see it?</p>
+        <div class="btn-group">
+            <button onclick="nextScreen('screen2')">Yes ✨</button>
+            <button class="btn-secondary" onclick="moveNoBtn(this)" id="noBtn">No 🥺</button>
+        </div>
+    </div>
+
+    <!-- Screen 2: Apology Message -->
+    <div class="screen" id="screen2">
+        <div class="sticker">🐻</div>
+        <h2>I'm really sorry... 💔</h2>
+        <p>I didn't mean to hurt you. I know I messed up and I truly regret it. You mean a lot to me...</p>
+        <button onclick="nextScreen('screen3')">Next 💖</button>
+    </div>
+
+    <!-- Screen 3: Promises -->
+    <div class="screen" id="screen3">
+        <h2>My Promises to You, <span style="color: var(--primary-pink);">[Name]</span></h2>
+        <div class="promise-list">
+            <div class="promise-item" onclick="revealPromise(this)">Tap to reveal 💖</div>
+            <div class="promise-item" onclick="revealPromise(this)">Tap to reveal 💖</div>
+            <div class="promise-item" onclick="revealPromise(this)">Tap to reveal 💖</div>
+            <div class="promise-item" onclick="revealPromise(this)">Tap to reveal 💖</div>
+        </div>
+        <button onclick="nextScreen('screen4')">More Surprises 🎁</button>
+    </div>
+
+    <!-- Screen 4: Gift Boxes -->
+    <div class="screen" id="screen4">
+        <h2>I have something for you <span style="color: var(--primary-pink);">[SOMIYA]</span></h2>
+        <p>Tap each gift to open it 🎁</p>
+        <div class="gift-grid">
+            <div class="gift-box" onclick="openGift(this, '💐 Flowers')">🎁</div>
+            <div class="gift-box" onclick="openGift(this, '❤️ Love')">🎁</div>
+            <div class="gift-box" onclick="openGift(this, '🧸 Hugs')">🎁</div>
+        </div>
+        <button id="giftNextBtn" style="display: none;" onclick="nextScreen('screen5')">Next 🍕</button>
+    </div>
+
+    <!-- Screen 5: Date Selection -->
+    <div class="screen" id="screen5">
+        <h2>Choose your treat for our next date 🍕</h2>
+        <p>Pick something you love, my treat for you ❤️</p>
+        <div class="treat-grid">
+            <div class="treat-card" onclick="selectTreat('Pizza')">🍕</div>
+            <div class="treat-card" onclick="selectTreat('Burger')">🍔</div>
+            <div class="treat-card" onclick="selectTreat('Chocolates')">🍫</div>
+            <div class="treat-card" onclick="selectTreat('Ice Cream')">🍦</div>
+        </div>
+    </div>
+
+    <!-- Screen 6: Final Forgiveness Screen -->
+    <div class="screen" id="screen6">
+        <div class="sticker">🥺</div>
+        <h2>Now you forgive me?</h2>
+        <p>Please smile and let's talk, I want to see your smile, <span style="color: var(--primary-pink);">[SOMIYA] ❤️</span></p>
+        <button onclick="alert('Yay! ❤️ I love you!')">Forgive Me ❤️</button>
+    </div>
+</div>
+
+<script>
+    const promises = [
+        "I will never try to hide something from you. ❤️",
+        "I will never talk to anyone you told me not to. 🌸",
+        "Neither i ever did nor i will ever choose anyone over you. 😃",
+        "I will never argue just to prove myself right. 💕"
+    ];
+    let promiseIndex = 0;
+    let openedGiftsCount = 0;
+
+    function nextScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    // Dodging 'No' button effect
+    function moveNoBtn(btn) {
+        btn.style.position = 'absolute';
+        btn.style.top = Math.random() * 80 + '%';
+        btn.style.left = Math.random() * 80 + '%';
+    }
+
+    function revealPromise(element) {
+        if (promiseIndex < promises.length && element.innerText.includes('Tap to reveal')) {
+            element.innerText = promises[promiseIndex];
+            element.style.background = '#e8f5e9';
+            element.style.borderColor = '#4caf50';
+            element.style.color = '#2e7d32';
+            promiseIndex++;
+        }
+    }
+
+    function openGift(element, content) {
+        if (!element.classList.contains('opened')) {
+            element.classList.add('opened');
+            element.innerText = content;
+            openedGiftsCount++;
+            if (openedGiftsCount >= 3) {
+                document.getElementById('giftNextBtn').style.display = 'block';
+            }
+        }
+    }
+
+    function selectTreat(treat) {
+        alert(`You selected ${treat}! Can't wait for our date! ❤️`);
+        nextScreen('screen6');
+    }
+</script>
+
+</body>
+</html>
